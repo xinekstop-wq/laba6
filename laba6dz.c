@@ -1,28 +1,33 @@
-﻿#include <stdio.h>
-#include <stdlib.h>
-#include <locale.h>
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#ifdef _WIN32
+#include <windows.h>
+#define UTF8() SetConsoleOutputCP(CP_UTF8)
+#else
+#define UTF8() ((void)0)
+#endif
 
-int main()
+int main(void)
 {
-    setlocale(LC_ALL, "RUS");
-    int n, cifra, desyatki, sotki;
+    int n, last;
+    const char *word;
 
-    printf("Введите четырехзначное число: ");
-    scanf_s("%d", &n);
-
-    cifra = n % 10;
-    desyatki = n / 10 % 10;
-    sotki = n / 100 % 10;
-
-    if (cifra % 2 == 0)
-        printf("число единиц – четное\n");
-
-    if (desyatki % 2 == 0)
-        printf("число десятков – четное\n");
-
-    if (sotki % 2 == 0)
-        printf("число сотен – четное\n");
-
-    system("pause");
+    UTF8();
+    printf("Количество копеек (1–99): ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 99) {
+        puts("Некорректное количество.");
+        return 1;
+    }
+    last = n % 10;
+    if (n >= 11 && n <= 14) {
+        word = "копеек";
+    } else if (last == 1) {
+        word = "копейка";
+    } else if (last >= 2 && last <= 4) {
+        word = "копейки";
+    } else {
+        word = "копеек";
+    }
+    printf("%d %s\n", n, word);
     return 0;
 }
